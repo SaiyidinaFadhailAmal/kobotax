@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local demo video renders (keep repo lightweight for GitHub & Vercel)
+/demo-deliverables
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

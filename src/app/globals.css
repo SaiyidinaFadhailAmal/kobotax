@@ -1,26 +1,287 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ============================================================================
+   KOBOTAX HERITAGE LUXURY PALETTE — OLIVE (#4F5330) & BONE (#EEE7D7)
+   - Light Mode: Warm Bone (#EEE7D7) Canvas + Soft Alabaster-Bone (#F7F3E9) Sheets
+                 + Heritage Olive (#4F5330) Primary + Warm Brass (#8B7034) Trim
+                 + Terracotta Clay (#A83823) Alert (Traps & NTAA Fines Only)
+   - Dark Mode:  Deep Smoked Olive-Charcoal (#14160E) Canvas + Satin Olive (#1C1F15)
+                 + Warm Bone (#EEE7D7) Ink + Luminous Moss-Olive (#B2BA73) Primary
+                 + Soft Clay (#E06D53) Alert
+   ============================================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #eee7d7;
+  --bg-surface: #f7f3e9;
+  --bg-subtle: #e5ddc9;
+  --bg-elevated: #faf7f0;
+
+  --border-hairline: #d9cfb8;
+  --border-strong: #bfb397;
+
+  --ink-primary: #202216;
+  --ink-secondary: #4c4f3c;
+  --ink-muted: #767862;
+
+  /* Primary: Exact Heritage Olive (#4F5330) */
+  --brand: #4f5330;
+  --brand-hover: #3d4024;
+  --brand-soft: #e2e0cf;
+  --brand-border: #b8ba9c;
+  --on-brand: #f7f3e9;
+
+  /* Luxury Trim: Warm Antique Brass */
+  --gold: #866c32;
+  --gold-soft: #ece3cc;
+  --gold-border: #d3c297;
+
+  /* Alert: Earthy Terracotta Clay (Harmonizes with Olive & Bone) */
+  --alert: #a83823;
+  --alert-soft: #f5e2da;
+  --alert-border: #dfa899;
+
+  --grid-dot: rgba(79, 83, 48, 0.11);
+  --grid-line: rgba(79, 83, 48, 0.055);
+  --grain-opacity: 0.032;
+}
+
+html.dark {
+  --bg-canvas: #13150e;
+  --bg-surface: #1b1e14;
+  --bg-subtle: #24281b;
+  --bg-elevated: #202418;
+
+  --border-hairline: #2d3222;
+  --border-strong: #414832;
+
+  --ink-primary: #eee7d7;
+  --ink-secondary: #b8b2a0;
+  --ink-muted: #84816f;
+
+  /* Primary: Luminous Moss-Olive (Dark) */
+  --brand: #b0b972;
+  --brand-hover: #c2cb86;
+  --brand-soft: rgba(176, 185, 114, 0.14);
+  --brand-border: rgba(176, 185, 114, 0.32);
+  --on-brand: #15170e;
+
+  /* Luxury Trim: Brushed Sand Brass */
+  --gold: #d5bf86;
+  --gold-soft: rgba(213, 191, 134, 0.12);
+  --gold-border: rgba(213, 191, 134, 0.3);
+
+  /* Alert: Warm Terracotta Coral */
+  --alert: #e07257;
+  --alert-soft: rgba(224, 114, 87, 0.13);
+  --alert-border: rgba(224, 114, 87, 0.32);
+
+  --grid-dot: rgba(238, 231, 215, 0.065);
+  --grid-line: rgba(176, 185, 114, 0.045);
+  --grain-opacity: 0.04;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================================================
+   DARK-MODE RADIAL INK WIPE (View Transitions API)
+   ============================================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ============================================================================
+   TYPOGRAPHY & EDITORIAL SURFACES
+   ============================================================================ */
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-num {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural drafting dot-grid in Olive ink */
+.bg-architectural-grid {
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 20%, #000 50%, transparent 100%);
+}
+
+/* Tactile bone cotton paper / dark olive grain */
+.bg-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+}
+
+/* Pixel-locked Lekki-Ikoyi Link Bridge Lithograph — harmonized to Olive & Bone */
+.hero-lithograph-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.14) 38%,
+    rgba(0, 0, 0, 0.92) 56%,
+    #000 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.14) 38%,
+    rgba(0, 0, 0, 0.92) 56%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.hero-art-light {
+  display: block;
+  filter: sepia(0.38) hue-rotate(-32deg) saturate(0.88) contrast(1.04);
+}
+.hero-art-dark {
+  display: none;
+  filter: sepia(0.42) hue-rotate(-34deg) saturate(0.86) brightness(1.04);
+}
+html.dark .hero-art-light {
+  display: none;
+}
+html.dark .hero-art-dark {
+  display: block;
+}
+
+/* Heritage Olive & Bone editorial sheet */
+.editorial-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Tactile Range Sliders */
+input[type="range"].kobo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].kobo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand);
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].kobo-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].kobo-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--brand);
+  border: 3px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+/* Clean A4 Vector Print Layout */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #202216 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

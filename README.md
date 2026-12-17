@@ -3,6 +3,9 @@
 **AI Tax Copilot & Bank-Statement Auditor for Nigeria's 2026 Tax Act (NTA 2025 / NTAA 2025 / NRS)**  
 Built for **Zura Hack: Beta Edition** — Track: `Fintech and payments` (`#zurahack` `@zura_hack`).
 
+- **Live App:** https://kobotax.vercel.app
+- **Public Repository:** https://github.com/SaiyidinaFadhailAmal/kobotax
+
 ---
 
 ## Why KoboTax? (The December 2026 Nigerian Reality)
